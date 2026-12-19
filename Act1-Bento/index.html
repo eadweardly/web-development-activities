@@ -179,7 +179,14 @@
     .fact-list li span:last-child { color: #f2f2f2; text-align: right; }
 
     .catalog-card .card-body { font-family: "Courier New", Courier, monospace; }
-    .cat-top { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; letter-spacing: 0.08em; color: #8d8d8d; padding-bottom: 0.4rem; border-bottom: 1px solid #3a3a3a; }
+    .cat-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.75rem; letter-spacing: 0.08em; color: #8d8d8d; padding-bottom: 0.4rem; border-bottom: 1px solid #3a3a3a; }
+    .cat-nav { display: flex; align-items: center; gap: 0.5rem; }
+    .cat-nav .icon-btn { font-size: 0.95rem; }
+    .dot { width: 0.45rem; height: 0.45rem; padding: 0; border: 0; border-radius: 50%; background-color: #3a3a3a; cursor: pointer; }
+    .dot.on { background-color: #f2f2f2; }
+    .cat-stack { display: grid; }
+    .cat-panel { grid-area: 1 / 1; visibility: hidden; }
+    .cat-panel.on { visibility: visible; }
     .cat-head { font-size: 1.9rem; font-weight: 700; letter-spacing: 0.12em; line-height: 1.1; margin: 0.7rem 0 0.2rem; }
     .cat-title { font-size: 0.95rem; font-style: italic; color: #f2f2f2; line-height: 1.3; margin-bottom: 0.15rem; }
     .cat-by { font-size: 0.8rem; color: #8d8d8d; margin-bottom: 0.6rem; }
@@ -189,7 +196,7 @@
     .cat-fields li span:last-child { color: #f2f2f2; }
     .cat-slip { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: 0.75rem; padding: 0.55rem 0.7rem; border: 1px dashed #3a3a3a; border-radius: 0.5rem; }
     .cat-slip p { font-size: 0.75rem; color: #8d8d8d; line-height: 1.35; }
-    .cat-slip p strong { display: block; color: #f2f2f2; font-weight: 400; letter-spacing: 0.1em; }
+    .cat-slip p strong { display: block; color: #f2f2f2; font-weight: 400; letter-spacing: 0.06em; }
     .cat-stamp { flex-shrink: 0; border: 2px solid #f2f2f2; border-radius: 0.3rem; padding: 0.15rem 0.5rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; transform: rotate(-6deg); }
     .cat-shelf { font-size: 0.75rem; font-style: italic; color: #8d8d8d; text-align: center; margin-top: 0.7rem; }
     .cat-hole { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1px solid #3a3a3a; background-color: #000000; margin: 0.6rem auto 0; }
@@ -346,22 +353,51 @@
 
         <div class="card flex-shrink-0 catalog-card">
           <div class="card-body">
-            <div class="cat-top"><span>YRN 152.4 .L66</span><span>SHELF 3 AM · ROW 0</span></div>
-            <p class="cat-head">LONGING, n.</p>
-            <p class="cat-title">The ache of what is no longer here</p>
-            <p class="cat-by">by Time, with the one who left</p>
-            <ul class="cat-fields">
-              <li><span>subjects</span><span>Memory. Absence. Distance. Tenderness. Devotion.</span></li>
-              <li><span>see also</span><span>saudade; hiraeth; pangungulila</span></li>
-              <li><span>edition</span><span>First and only</span></li>
-              <li><span>condition</span><span>Worn from rereading</span></li>
-              <li><span>notes</span><span>Includes one voice still heard</span></li>
-            </ul>
-            <div class="cat-slip">
-              <p><strong>DATE DUE</strong>Never. Renewed 214 times. No holds placed.</p>
-              <span class="cat-stamp">RENEWED</span>
+            <div class="cat-top">
+              <span id="catCall">LNG 152.4 .L66</span>
+              <div class="cat-nav">
+                <button id="catPrev" type="button" class="icon-btn" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
+                <button type="button" class="dot on" aria-label="Longing"></button>
+                <button type="button" class="dot" aria-label="Yearning"></button>
+                <button id="catNext" type="button" class="icon-btn" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
+              </div>
             </div>
-            <p class="cat-shelf">Shelved under: things not returned.</p>
+            <div class="cat-stack">
+              <div class="cat-panel on">
+                <p class="cat-head">LONGING, n.</p>
+                <p class="cat-title">The ache of what is no longer here</p>
+                <p class="cat-by">by Time, with the one who left</p>
+                <ul class="cat-fields">
+                  <li><span>subjects</span><span>Memory. Absence. Distance. Tenderness. Grief.</span></li>
+                  <li><span>see also</span><span>añoranza (ES); natsukashii (JA); Heimweh (CH); tu me manques (FR); struggimento (IT)</span></li>
+                  <li><span>edition</span><span>First and only</span></li>
+                  <li><span>condition</span><span>Worn from rereading</span></li>
+                  <li><span>notes</span><span>Includes one voice still heard</span></li>
+                </ul>
+                <div class="cat-slip">
+                  <p><strong>OUT Dec 16, 2025 · DUE Dec 16, 2026</strong>Renewed 365 times, once for every day.</p>
+                  <span class="cat-stamp">RENEWED</span>
+                </div>
+                <p class="cat-shelf">Shelved under: things not returned.</p>
+              </div>
+              <div class="cat-panel">
+                <p class="cat-head">YEARNING, n.</p>
+                <p class="cat-title">The reaching toward what cannot be held</p>
+                <p class="cat-by">by Hope, in the dark</p>
+                <ul class="cat-fields">
+                  <li><span>subjects</span><span>Hope. Waiting. Devotion. Anticipation. Faith.</span></li>
+                  <li><span>see also</span><span>saudade (PT); hiraeth (CY); sehnsucht (DE); pangungulila (TL)</span></li>
+                  <li><span>edition</span><span>Ongoing, never finished</span></li>
+                  <li><span>condition</span><span>Still reaching</span></li>
+                  <li><span>notes</span><span>Faces forward; the last page is blank</span></li>
+                </ul>
+                <div class="cat-slip">
+                  <p><strong>OUT Dec 16, 2025 · DUE Dec 16, 2026</strong>Renewed 365 times, once for every day.</p>
+                  <span class="cat-stamp">RENEWED</span>
+                </div>
+                <p class="cat-shelf">Shelved under: things still hoped for.</p>
+              </div>
+            </div>
             <div class="cat-hole"></div>
           </div>
         </div>
@@ -563,6 +599,25 @@
     queueFit();
 
     loadTrack();
+  </script>
+
+  <script>
+    const catPanels = [...document.querySelectorAll('.cat-panel')];
+    const catDots = [...document.querySelectorAll('.cat-nav .dot')];
+    const catCall = document.getElementById('catCall');
+    const calls = ['LNG 152.4 .L66', 'YRN 152.4 .Y43'];
+    let catIndex = 0;
+
+    const showCat = (i) => {
+      catIndex = (i + catPanels.length) % catPanels.length;
+      catPanels.forEach((p, n) => p.classList.toggle('on', n === catIndex));
+      catDots.forEach((d, n) => d.classList.toggle('on', n === catIndex));
+      catCall.textContent = calls[catIndex];
+    };
+
+    document.getElementById('catPrev').addEventListener('click', () => showCat(catIndex - 1));
+    document.getElementById('catNext').addEventListener('click', () => showCat(catIndex + 1));
+    catDots.forEach((d, n) => d.addEventListener('click', () => showCat(n)));
   </script>
 
 </body>
