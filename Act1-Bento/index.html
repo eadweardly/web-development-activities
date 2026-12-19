@@ -178,24 +178,21 @@
     }
     .fact-list li span:last-child { color: #f2f2f2; text-align: right; }
 
-    .mix-card { height: 24rem; }
-    .mix-card .card-body { height: 100%; display: flex; flex-direction: column; }
-    .mix-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
-    .mix-head .eyebrow { margin-bottom: 0; }
-    .mix-nav { display: flex; align-items: center; gap: 0.5rem; }
-    .mix-nav .icon-btn { font-size: 1rem; }
-    .dot { width: 0.45rem; height: 0.45rem; padding: 0; border: 0; border-radius: 50%; background-color: #3a3a3a; cursor: pointer; }
-    .dot.on { background-color: #f2f2f2; }
-    .mix-panel { display: none; flex: 1 1 auto; flex-direction: column; justify-content: center; }
-    .mix-panel.on { display: flex; }
-    .mix-big { font-size: 1.7rem; font-style: italic; line-height: 1.3; margin-bottom: 0.75rem; }
-    .blank-word { display: inline-block; border-bottom: 1px solid #8d8d8d; transition: opacity 0.4s ease; }
-    .blank-word.fade { opacity: 0; }
-    .big-number { font-size: 4.5rem; font-weight: 700; line-height: 1; margin: 0.5rem 0; }
-    .note { margin-bottom: 1rem; }
-    .note p { margin-bottom: 0.25rem; }
-    .note .who { color: #f2f2f2; font-size: 0.9rem; }
-    .level-text { font-size: 1.5rem; font-style: italic; line-height: 1.3; margin: 0.75rem 0 0.25rem; }
+    .catalog-card .card-body { font-family: "Courier New", Courier, monospace; }
+    .cat-top { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; letter-spacing: 0.08em; color: #8d8d8d; padding-bottom: 0.4rem; border-bottom: 1px solid #3a3a3a; }
+    .cat-head { font-size: 1.9rem; font-weight: 700; letter-spacing: 0.12em; line-height: 1.1; margin: 0.7rem 0 0.2rem; }
+    .cat-title { font-size: 0.95rem; font-style: italic; color: #f2f2f2; line-height: 1.3; margin-bottom: 0.15rem; }
+    .cat-by { font-size: 0.8rem; color: #8d8d8d; margin-bottom: 0.6rem; }
+    .cat-fields { list-style: none; padding: 0; margin: 0; }
+    .cat-fields li { display: flex; gap: 0.75rem; padding: 0.3rem 0; border-bottom: 1px dotted #3a3a3a; font-size: 0.8rem; line-height: 1.35; }
+    .cat-fields li span:first-child { flex: 0 0 5.2rem; color: #8d8d8d; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; padding-top: 0.08rem; }
+    .cat-fields li span:last-child { color: #f2f2f2; }
+    .cat-slip { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: 0.75rem; padding: 0.55rem 0.7rem; border: 1px dashed #3a3a3a; border-radius: 0.5rem; }
+    .cat-slip p { font-size: 0.75rem; color: #8d8d8d; line-height: 1.35; }
+    .cat-slip p strong { display: block; color: #f2f2f2; font-weight: 400; letter-spacing: 0.1em; }
+    .cat-stamp { flex-shrink: 0; border: 2px solid #f2f2f2; border-radius: 0.3rem; padding: 0.15rem 0.5rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; transform: rotate(-6deg); }
+    .cat-shelf { font-size: 0.75rem; font-style: italic; color: #8d8d8d; text-align: center; margin-top: 0.7rem; }
+    .cat-hole { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1px solid #3a3a3a; background-color: #000000; margin: 0.6rem auto 0; }
 
     .theme-tag {
       display: inline-block;
@@ -347,60 +344,25 @@
       <!-- RIGHT COLUMN -->
       <div class="col-12 md:col-6 lg:col-3 d-flex flex-column gap-5">
 
-        <div class="card flex-shrink-0 mix-card">
+        <div class="card flex-shrink-0 catalog-card">
           <div class="card-body">
-            <div class="mix-head">
-              <p id="mixLabel" class="eyebrow">fill in the blank</p>
-              <div class="mix-nav">
-                <button id="mixPrev" type="button" class="icon-btn" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
-                <button type="button" class="dot on" aria-label="Panel 1"></button>
-                <button type="button" class="dot" aria-label="Panel 2"></button>
-                <button type="button" class="dot" aria-label="Panel 3"></button>
-                <button type="button" class="dot" aria-label="Panel 4"></button>
-                <button type="button" class="dot" aria-label="Panel 5"></button>
-                <button id="mixNext" type="button" class="icon-btn" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
-              </div>
+            <div class="cat-top"><span>YRN 152.4 .L66</span><span>SHELF 3 AM · ROW 0</span></div>
+            <p class="cat-head">LONGING, n.</p>
+            <p class="cat-title">The ache of what is no longer here</p>
+            <p class="cat-by">by Time, with the one who left</p>
+            <ul class="cat-fields">
+              <li><span>subjects</span><span>Memory. Absence. Distance. Tenderness. Devotion.</span></li>
+              <li><span>see also</span><span>saudade; hiraeth; pangungulila</span></li>
+              <li><span>edition</span><span>First and only</span></li>
+              <li><span>condition</span><span>Worn from rereading</span></li>
+              <li><span>notes</span><span>Includes one voice still heard</span></li>
+            </ul>
+            <div class="cat-slip">
+              <p><strong>DATE DUE</strong>Never. Renewed 214 times. No holds placed.</p>
+              <span class="cat-stamp">RENEWED</span>
             </div>
-
-            <div class="mix-panel on" data-label="fill in the blank">
-              <p class="mix-big">I miss <span id="blankWord" class="blank-word">the way you said my name</span></p>
-              <p class="card-text">Some things never finish being missed.</p>
-            </div>
-
-            <div class="mix-panel" data-label="days since">
-              <p class="card-text">Days since we last spoke</p>
-              <p id="daysSince" class="big-number">0</p>
-              <p class="card-text">Still counting, quietly.</p>
-            </div>
-
-            <div class="mix-panel" data-label="signal lost">
-              <h5 class="card-title"><i class="bi bi-reception-0"></i> Signal lost</h5>
-              <p class="card-text">No connection. Still trying.</p>
-              <ul class="fact-list">
-                <li><span>distance</span><span>unmeasured</span></li>
-                <li><span>last reply</span><span>never</span></li>
-                <li><span>still waiting</span><span>yes</span></li>
-                <li><span>status</span><span>no signal</span></li>
-              </ul>
-            </div>
-
-            <div class="mix-panel" data-label="thinkers on absence">
-              <div class="note">
-                <p class="who">Roland Barthes, A Lover's Discourse</p>
-                <p class="card-text">He suggests that the one who waits is the one who stays, and that waiting becomes its own way of loving.</p>
-              </div>
-              <div class="note mb-0">
-                <p class="who">Rainer Maria Rilke, Letters to a Young Poet</p>
-                <p class="card-text">He saw the distance between two people not only as a wound, but as a space that can be loved too.</p>
-              </div>
-            </div>
-
-            <div class="mix-panel" data-label="how much do you miss them">
-              <p class="card-text">How much do you miss them?</p>
-              <input id="missRange" type="range" class="seek" min="0" max="4" value="0" step="1" aria-label="How much you miss them">
-              <p id="missLevel" class="level-text">a little</p>
-              <p id="missNote" class="card-text">It passes. Mostly.</p>
-            </div>
+            <p class="cat-shelf">Shelved under: things not returned.</p>
+            <div class="cat-hole"></div>
           </div>
         </div>
 
@@ -601,67 +563,6 @@
     queueFit();
 
     loadTrack();
-  </script>
-
-  <script>
-    const LAST_SPOKE = '2026-06-01';
-
-    const panels = [...document.querySelectorAll('.mix-panel')];
-    const dots = [...document.querySelectorAll('.mix-nav .dot')];
-    const mixLabel = document.getElementById('mixLabel');
-    let panelIndex = 0;
-
-    const showPanel = (i) => {
-      panelIndex = (i + panels.length) % panels.length;
-      panels.forEach((p, n) => p.classList.toggle('on', n === panelIndex));
-      dots.forEach((d, n) => d.classList.toggle('on', n === panelIndex));
-      mixLabel.textContent = panels[panelIndex].dataset.label;
-    };
-
-    document.getElementById('mixPrev').addEventListener('click', () => showPanel(panelIndex - 1));
-    document.getElementById('mixNext').addEventListener('click', () => showPanel(panelIndex + 1));
-    dots.forEach((d, n) => d.addEventListener('click', () => showPanel(n)));
-
-    const blankWord = document.getElementById('blankWord');
-    const missed = [
-      'the way you said my name',
-      'the 3 PM light',
-      'who I was with you',
-      'the sound of you coming home',
-      'being missed back'
-    ];
-    let missedIndex = 0;
-    setInterval(() => {
-      blankWord.classList.add('fade');
-      setTimeout(() => {
-        missedIndex = (missedIndex + 1) % missed.length;
-        blankWord.textContent = missed[missedIndex];
-        blankWord.classList.remove('fade');
-      }, 400);
-    }, 3200);
-
-    const daysSince = document.getElementById('daysSince');
-    const msPerDay = 24 * 60 * 60 * 1000;
-    daysSince.textContent = Math.max(0, Math.floor((Date.now() - new Date(LAST_SPOKE).getTime()) / msPerDay));
-
-    const missRange = document.getElementById('missRange');
-    const missLevel = document.getElementById('missLevel');
-    const missNote = document.getElementById('missNote');
-    const levels = [
-      ['a little', 'It passes. Mostly.'],
-      ['quite a bit', 'Some songs are harder now.'],
-      ['a lot', 'You catch yourself reaching for your phone.'],
-      ['deeply', 'The quiet has your shape.'],
-      ['unbearably', 'Even the good days have a hole in them.']
-    ];
-    const paintMiss = () => {
-      const v = Number(missRange.value);
-      missRange.style.setProperty('--pct', (v / 4 * 100) + '%');
-      missLevel.textContent = levels[v][0];
-      missNote.textContent = levels[v][1];
-    };
-    missRange.addEventListener('input', paintMiss);
-    paintMiss();
   </script>
 
 </body>
