@@ -178,6 +178,11 @@
     }
     .fact-list li span:last-child { color: #f2f2f2; text-align: right; }
 
+    .fact-list.word-list li { display: block; }
+    .word-list .word { color: #f2f2f2; font-style: italic; font-size: 0.95rem; }
+    .word-list .lang { color: #8d8d8d; font-size: 0.8rem; text-align: right; }
+    .fact-list.word-list li span.meaning { display: block; color: #8d8d8d; font-size: 0.8rem; text-align: left; line-height: 1.3; }
+
     .theme-tag {
       display: inline-block;
       border: 1px solid #3a3a3a;
@@ -330,30 +335,20 @@
 
         <div class="card flex-shrink-0">
           <div class="card-body">
-            <p class="eyebrow">key themes</p>
-            <h5 class="card-title">The ache of what is no longer here</h5>
-            <p class="card-text">Yearning is the mind reaching toward something it cannot hold. It isn't only sadness. It is proof that something once mattered enough to leave a shape behind.</p>
-            <p class="card-text">Longing lives between memory and hope. We look back at who we were with someone, and forward to a future that may never arrive, while the present is just the place where we wait.</p>
-            <ul class="fact-list">
-              <li><span>reaches for</span><span>what is no longer here</span></li>
-              <li><span>lives in</span><span>memory and anticipation</span></li>
-              <li><span>teaches</span><span>what we truly valued</span></li>
+            <p class="eyebrow">words for longing</p>
+            <h5 class="card-title">Words with no exact translation</h5>
+            <p class="card-text">Many languages, one ache.</p>
+            <ul class="fact-list word-list">
+              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">saudade</span><span class="lang">Portuguese</span></div><span class="meaning">pangungulila sa taong o bagay na wala na</span></li>
+              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">hiraeth</span><span class="lang">Welsh</span></div><span class="meaning">pagnanasang umuwi sa lugar na hindi na umiiral</span></li>
+              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">sehnsucht</span><span class="lang">German</span></div><span class="meaning">masakit-na-tamis na pagnanais sa hindi maabot</span></li>
+              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">Heimweh</span><span class="lang">Swiss German</span></div><span class="meaning">pangungulila sa tahanan at sa pinagmulan</span></li>
+              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">añoranza</span><span class="lang">Spanish</span></div><span class="meaning">pananabik sa nawala o malayo</span></li>
+              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">natsukashii</span><span class="lang">Japanese</span></div><span class="meaning">tamis ng pag-alala sa nakaraan</span></li>
+              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">tu me manques</span><span class="lang">French</span></div><span class="meaning">"ikaw ang kulang sa akin"</span></li>
+              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">struggimento</span><span class="lang">Italian</span></div><span class="meaning">pananabik na unti-unting umuubos</span></li>
+              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">pangungulila</span><span class="lang">Tagalog</span></div><span class="meaning">lungkot dahil wala ang mahal sa buhay</span></li>
             </ul>
-            <div class="mt-3">
-              <span class="theme-tag">yearning</span>
-              <span class="theme-tag">longing</span>
-              <span class="theme-tag">memory</span>
-              <span class="theme-tag">absence</span>
-              <span class="theme-tag">impermanence</span>
-              <span class="theme-tag">nostalgia</span>
-              <span class="theme-tag">solitude</span>
-              <span class="theme-tag">silence</span>
-              <span class="theme-tag">distance</span>
-              <span class="theme-tag">grief</span>
-              <span class="theme-tag">tenderness</span>
-              <span class="theme-tag">hope</span>
-              <span class="theme-tag">devotion</span>
-            </div>
           </div>
         </div>
 
