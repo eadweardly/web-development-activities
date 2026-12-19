@@ -201,6 +201,13 @@
     .cat-shelf { font-size: 0.75rem; font-style: italic; color: #8d8d8d; text-align: center; margin-top: 0.7rem; }
     .cat-hole { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1px solid #3a3a3a; background-color: #000000; margin: 0.6rem auto 0; }
 
+    .poem-card .poem { padding-left: 0.8rem; border-left: 1px solid #3a3a3a; }
+    .poem-card .s-past { color: #8d8d8d; border-left-style: dotted; border-left-color: #8d8d8d; }
+    .poem-card .s-reach { color: #c4c4c4; border-left-style: dashed; border-left-color: #c4c4c4; }
+    .poem-card .s-love { color: #ffffff; border-left-style: solid; border-left-color: #ffffff; }
+    .stanza-label { display: block; font-size: 0.6em; font-style: normal; text-transform: uppercase; letter-spacing: 0.14em; color: #8d8d8d; margin-bottom: 0.3em; }
+    .s-love .stanza-label { color: #d0d0d0; }
+
     .theme-tag {
       display: inline-block;
       border: 1px solid #3a3a3a;
@@ -276,10 +283,10 @@
         <div class="card flex-grow-1 poem-card">
           <div class="card-body poem-body d-flex flex-column justify-content-evenly gap-3">
             <p class="eyebrow">poem</p>
-            <h5 class="card-title poem-title pb-5">What the heart keeps</h5>
-            <p class="poem mb-0">I still set a place for you<br>in the quiet hours of the day,<br>the stairwell, the long way home,<br>the minute before the light comes in.</p>
-            <p class="poem mb-0">You are not here. I know.<br>But longing is a kind of faith<br>that something loved this much<br>cannot simply stop being.</p>
-            <p class="poem mb-0">And if the ache is all that's left,<br>let it stay.<br>It means someone was worth missing.</p>
+            <h5 class="card-title poem-title pb-5">The shape of reaching</h5>
+            <p class="poem s-past mb-0"><span class="stanza-label">I · longing · what was</span>You are a room I keep in memory,<br>furnished with the light of then.<br>I walk through it barefoot, quietly,<br>so nothing has to end.</p>
+            <p class="poem s-reach mb-0"><span class="stanza-label">II · yearning · what could be</span>I lean toward the days not yet<br>as if you were the horizon:<br>never reached, and still the reason<br>that I keep walking at all.</p>
+            <p class="poem s-love mb-0"><span class="stanza-label">III · love · what remains</span>If you were here, I'd stop reaching<br>and never learn how far love goes.<br>Let the ache stay open like a door;<br>through it, you are still arriving.</p>
           </div>
           <video class="card-video" src="poem.mp4" loop muted playsinline preload="auto" aria-hidden="true"></video>
         </div>
