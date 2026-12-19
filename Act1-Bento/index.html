@@ -178,10 +178,24 @@
     }
     .fact-list li span:last-child { color: #f2f2f2; text-align: right; }
 
-    .fact-list.word-list li { display: block; }
-    .word-list .word { color: #f2f2f2; font-style: italic; font-size: 0.95rem; }
-    .word-list .lang { color: #8d8d8d; font-size: 0.8rem; text-align: right; }
-    .fact-list.word-list li span.meaning { display: block; color: #8d8d8d; font-size: 0.8rem; text-align: left; line-height: 1.3; }
+    .mix-card { height: 24rem; }
+    .mix-card .card-body { height: 100%; display: flex; flex-direction: column; }
+    .mix-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+    .mix-head .eyebrow { margin-bottom: 0; }
+    .mix-nav { display: flex; align-items: center; gap: 0.5rem; }
+    .mix-nav .icon-btn { font-size: 1rem; }
+    .dot { width: 0.45rem; height: 0.45rem; padding: 0; border: 0; border-radius: 50%; background-color: #3a3a3a; cursor: pointer; }
+    .dot.on { background-color: #f2f2f2; }
+    .mix-panel { display: none; flex: 1 1 auto; flex-direction: column; justify-content: center; }
+    .mix-panel.on { display: flex; }
+    .mix-big { font-size: 1.7rem; font-style: italic; line-height: 1.3; margin-bottom: 0.75rem; }
+    .blank-word { display: inline-block; border-bottom: 1px solid #8d8d8d; transition: opacity 0.4s ease; }
+    .blank-word.fade { opacity: 0; }
+    .big-number { font-size: 4.5rem; font-weight: 700; line-height: 1; margin: 0.5rem 0; }
+    .note { margin-bottom: 1rem; }
+    .note p { margin-bottom: 0.25rem; }
+    .note .who { color: #f2f2f2; font-size: 0.9rem; }
+    .level-text { font-size: 1.5rem; font-style: italic; line-height: 1.3; margin: 0.75rem 0 0.25rem; }
 
     .theme-tag {
       display: inline-block;
@@ -333,22 +347,60 @@
       <!-- RIGHT COLUMN -->
       <div class="col-12 md:col-6 lg:col-3 d-flex flex-column gap-5">
 
-        <div class="card flex-shrink-0">
+        <div class="card flex-shrink-0 mix-card">
           <div class="card-body">
-            <p class="eyebrow">words for longing</p>
-            <h5 class="card-title">Words with no exact translation</h5>
-            <p class="card-text">Many languages, one ache.</p>
-            <ul class="fact-list word-list">
-              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">saudade</span><span class="lang">Portuguese</span></div><span class="meaning">pangungulila sa taong o bagay na wala na</span></li>
-              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">hiraeth</span><span class="lang">Welsh</span></div><span class="meaning">pagnanasang umuwi sa lugar na hindi na umiiral</span></li>
-              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">sehnsucht</span><span class="lang">German</span></div><span class="meaning">masakit-na-tamis na pagnanais sa hindi maabot</span></li>
-              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">Heimweh</span><span class="lang">Swiss German</span></div><span class="meaning">pangungulila sa tahanan at sa pinagmulan</span></li>
-              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">añoranza</span><span class="lang">Spanish</span></div><span class="meaning">pananabik sa nawala o malayo</span></li>
-              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">natsukashii</span><span class="lang">Japanese</span></div><span class="meaning">tamis ng pag-alala sa nakaraan</span></li>
-              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">tu me manques</span><span class="lang">French</span></div><span class="meaning">"ikaw ang kulang sa akin"</span></li>
-              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">struggimento</span><span class="lang">Italian</span></div><span class="meaning">pananabik na unti-unting umuubos</span></li>
-              <li><div class="d-flex justify-content-between align-items-baseline"><span class="word">pangungulila</span><span class="lang">Tagalog</span></div><span class="meaning">lungkot dahil wala ang mahal sa buhay</span></li>
-            </ul>
+            <div class="mix-head">
+              <p id="mixLabel" class="eyebrow">fill in the blank</p>
+              <div class="mix-nav">
+                <button id="mixPrev" type="button" class="icon-btn" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
+                <button type="button" class="dot on" aria-label="Panel 1"></button>
+                <button type="button" class="dot" aria-label="Panel 2"></button>
+                <button type="button" class="dot" aria-label="Panel 3"></button>
+                <button type="button" class="dot" aria-label="Panel 4"></button>
+                <button type="button" class="dot" aria-label="Panel 5"></button>
+                <button id="mixNext" type="button" class="icon-btn" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
+              </div>
+            </div>
+
+            <div class="mix-panel on" data-label="fill in the blank">
+              <p class="mix-big">I miss <span id="blankWord" class="blank-word">the way you said my name</span></p>
+              <p class="card-text">Some things never finish being missed.</p>
+            </div>
+
+            <div class="mix-panel" data-label="days since">
+              <p class="card-text">Days since we last spoke</p>
+              <p id="daysSince" class="big-number">0</p>
+              <p class="card-text">Still counting, quietly.</p>
+            </div>
+
+            <div class="mix-panel" data-label="signal lost">
+              <h5 class="card-title"><i class="bi bi-reception-0"></i> Signal lost</h5>
+              <p class="card-text">No connection. Still trying.</p>
+              <ul class="fact-list">
+                <li><span>distance</span><span>unmeasured</span></li>
+                <li><span>last reply</span><span>never</span></li>
+                <li><span>still waiting</span><span>yes</span></li>
+                <li><span>status</span><span>no signal</span></li>
+              </ul>
+            </div>
+
+            <div class="mix-panel" data-label="thinkers on absence">
+              <div class="note">
+                <p class="who">Roland Barthes, A Lover's Discourse</p>
+                <p class="card-text">He suggests that the one who waits is the one who stays, and that waiting becomes its own way of loving.</p>
+              </div>
+              <div class="note mb-0">
+                <p class="who">Rainer Maria Rilke, Letters to a Young Poet</p>
+                <p class="card-text">He saw the distance between two people not only as a wound, but as a space that can be loved too.</p>
+              </div>
+            </div>
+
+            <div class="mix-panel" data-label="how much do you miss them">
+              <p class="card-text">How much do you miss them?</p>
+              <input id="missRange" type="range" class="seek" min="0" max="4" value="0" step="1" aria-label="How much you miss them">
+              <p id="missLevel" class="level-text">a little</p>
+              <p id="missNote" class="card-text">It passes. Mostly.</p>
+            </div>
           </div>
         </div>
 
@@ -549,6 +601,67 @@
     queueFit();
 
     loadTrack();
+  </script>
+
+  <script>
+    const LAST_SPOKE = '2026-06-01';
+
+    const panels = [...document.querySelectorAll('.mix-panel')];
+    const dots = [...document.querySelectorAll('.mix-nav .dot')];
+    const mixLabel = document.getElementById('mixLabel');
+    let panelIndex = 0;
+
+    const showPanel = (i) => {
+      panelIndex = (i + panels.length) % panels.length;
+      panels.forEach((p, n) => p.classList.toggle('on', n === panelIndex));
+      dots.forEach((d, n) => d.classList.toggle('on', n === panelIndex));
+      mixLabel.textContent = panels[panelIndex].dataset.label;
+    };
+
+    document.getElementById('mixPrev').addEventListener('click', () => showPanel(panelIndex - 1));
+    document.getElementById('mixNext').addEventListener('click', () => showPanel(panelIndex + 1));
+    dots.forEach((d, n) => d.addEventListener('click', () => showPanel(n)));
+
+    const blankWord = document.getElementById('blankWord');
+    const missed = [
+      'the way you said my name',
+      'the 3 PM light',
+      'who I was with you',
+      'the sound of you coming home',
+      'being missed back'
+    ];
+    let missedIndex = 0;
+    setInterval(() => {
+      blankWord.classList.add('fade');
+      setTimeout(() => {
+        missedIndex = (missedIndex + 1) % missed.length;
+        blankWord.textContent = missed[missedIndex];
+        blankWord.classList.remove('fade');
+      }, 400);
+    }, 3200);
+
+    const daysSince = document.getElementById('daysSince');
+    const msPerDay = 24 * 60 * 60 * 1000;
+    daysSince.textContent = Math.max(0, Math.floor((Date.now() - new Date(LAST_SPOKE).getTime()) / msPerDay));
+
+    const missRange = document.getElementById('missRange');
+    const missLevel = document.getElementById('missLevel');
+    const missNote = document.getElementById('missNote');
+    const levels = [
+      ['a little', 'It passes. Mostly.'],
+      ['quite a bit', 'Some songs are harder now.'],
+      ['a lot', 'You catch yourself reaching for your phone.'],
+      ['deeply', 'The quiet has your shape.'],
+      ['unbearably', 'Even the good days have a hole in them.']
+    ];
+    const paintMiss = () => {
+      const v = Number(missRange.value);
+      missRange.style.setProperty('--pct', (v / 4 * 100) + '%');
+      missLevel.textContent = levels[v][0];
+      missNote.textContent = levels[v][1];
+    };
+    missRange.addEventListener('input', paintMiss);
+    paintMiss();
   </script>
 
 </body>
